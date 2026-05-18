@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+package syscall;
+
+enum SyscallType {
+  OPENAT = 0;
+  WRITE = 1;
+  CONNECT = 2;
+}
+
+message SyscallEvent {
+  uint64 timestamp = 1;
+  uint32 pid = 2;
+  SyscallType syscall_type = 3;
+  string process_name = 4;
+  oneof data {
+    string filename = 5;
+    uint32 write_count = 6;
+    NetworkAddress address = 7;
+  }
+}
+
+message NetworkAddress {
+  string ip = 1;
+  uint32 port = 2;
+}
